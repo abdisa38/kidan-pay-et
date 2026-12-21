@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: mwu-bce-backend
+    runtime: node
+    region: oregon
+    plan: free
+    buildCommand: cd backend && npm install && npm run build
+    startCommand: cd backend && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        sync: false
+      - key: OWNER_NAME
+        value: Restaurant Owner
+      - key: OWNER_PHONE
+        value: 0911000001
+      - key: OWNER_PASSWORD
+        generateValue: true
+      - key: CASHIER_NAME
+        value: Main Cashier
+      - key: CASHIER_PHONE
+        value: 0911000002
+      - key: CASHIER_PASSWORD
+        generateValue: true
+      - key: WAITER_NAME
+        value: Floor Waiter
+      - key: WAITER_PHONE
+        value: 0911000003
+      - key: WAITER_PASSWORD
+        generateValue: true
