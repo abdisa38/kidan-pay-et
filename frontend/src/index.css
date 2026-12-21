@@ -184,6 +184,9 @@ nav {
   align-self: stretch;
   gap: clamp(18px, 2.55vw, 40px);
 }
+.bottom-nav {
+  display: none;
+}
 nav a {
   position: relative;
   gap: 8px;
@@ -990,7 +993,48 @@ dialog::backdrop {
   .ticket-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  nav svg,
+  .desktop-nav {
+    display: none;
+  }
+  .bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 9;
+    background: #fff;
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -4px 18px #112d260f;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    gap: 0;
+    height: auto;
+  }
+  .bottom-nav a {
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px 4px;
+    font-size: 12px;
+    height: auto;
+    border-radius: 10px;
+  }
+  .bottom-nav svg {
+    display: block;
+    width: 21px;
+    height: 21px;
+  }
+  .bottom-nav a.active:after {
+    top: -6px;
+    bottom: auto;
+    left: 24%;
+    right: 24%;
+    height: 3px;
+  }
+  footer {
+    padding-bottom: calc(82px + env(safe-area-inset-bottom));
+  }
   .lang svg:last-child {
     display: none;
   }
@@ -1028,22 +1072,8 @@ dialog::backdrop {
   .topbar {
     min-height: 72px;
     height: auto;
-    flex-wrap: wrap;
-    gap: 0;
+    gap: 12px;
     padding: 12px 0;
-  }
-  .topbar:has(nav) {
-    padding-bottom: 0;
-  }
-  nav {
-    order: 3;
-    width: 100%;
-    height: 48px;
-    gap: 38px;
-    justify-content: center;
-  }
-  nav svg {
-    display: block;
   }
   .tools {
     gap: 14px;
@@ -1139,7 +1169,7 @@ dialog::backdrop {
   .mobile-cart {
     position: fixed;
     display: flex !important;
-    bottom: 14px;
+    bottom: calc(74px + env(safe-area-inset-bottom));
     left: 5%;
     width: 90%;
     box-shadow: 0 5px 22px #112d2636;
@@ -1170,7 +1200,7 @@ dialog::backdrop {
     font-size: 12px;
     gap: 12px;
     flex-wrap: wrap;
-    padding-bottom: 85px;
+    padding-bottom: calc(136px + env(safe-area-inset-bottom));
   }
   .table-grid {
     grid-template-columns: repeat(3, 1fr);
@@ -1211,32 +1241,11 @@ dialog::backdrop {
   }
   .topbar {
     padding: 10px 0;
-  }
-  .topbar:has(nav) {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    row-gap: 8px;
+    gap: 10px;
   }
   .tools {
     justify-content: flex-end;
-    gap: 12px;
-    display: contents;
-  }
-  .brand {
-    grid-row: 1;
-    grid-column: 1;
-  }
-  .topbar:has(nav) .brand {
-    margin-bottom: 0;
-  }
-  .topbar:has(nav) {
-    grid-template-columns: 1fr auto auto auto;
-    column-gap: 12px;
-  }
-  .lang,
-  .cart,
-  .account {
-    grid-row: 1;
+    gap: 10px;
   }
   .lang {
     font-size: 13px;
@@ -1245,40 +1254,7 @@ dialog::backdrop {
   .tools button:not(.account) > svg:first-child {
     width: 17px;
   }
-  .location {
-    grid-row: 2;
-    grid-column: 4;
-    justify-self: end;
-    position: absolute;
-    right: 4%;
-    bottom: 7px;
-    font-size: 12px;
-    height: 31px;
-    padding-inline: 9px;
-    gap: 4px;
-  }
-  nav {
-    grid-row: 2;
-    grid-column: 1/-1;
-    justify-content: flex-start;
-    gap: 17px;
-    height: 44px;
-    font-size: 13px;
-  }
-  nav a {
-    gap: 4px;
-  }
-  nav svg {
-    display: none;
-  }
-  .topbar:not(:has(nav)) {
-    gap: 8px;
-  }
-  .topbar:not(:has(nav)) .tools {
-    display: flex;
-    margin-left: auto;
-  }
-  .topbar:not(:has(nav)) > strong {
+  .topbar .location {
     display: none;
   }
   .hero {
@@ -1472,13 +1448,6 @@ dialog::backdrop {
   }
 }
 @media (max-width: 390px) {
-  nav {
-    font-size: 12px;
-    gap: 12px;
-  }
-  .topbar:has(nav) {
-    column-gap: 8px;
-  }
   .brand {
     font-size: 16px;
     gap: 5px;
@@ -2255,7 +2224,7 @@ dialog::backdrop {
     gap: 8px;
   }
   .mobile-cart {
-    bottom: max(14px, env(safe-area-inset-bottom));
+    bottom: calc(74px + env(safe-area-inset-bottom));
   }
   .drawer .modal-wrap {
     padding-bottom: max(24px, env(safe-area-inset-bottom));
@@ -2291,20 +2260,6 @@ dialog::backdrop {
   }
   .compact-bar .cart {
     gap: 5px;
-  }
-  .topbar:has(nav) {
-    position: relative;
-  }
-  .topbar .location {
-    right: 0;
-  }
-  .topbar nav {
-    max-width: calc(100% - 106px);
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .topbar nav a {
-    flex: none;
   }
   .workspace .row h3 {
     font-size: 16px;
@@ -2380,7 +2335,8 @@ dialog::backdrop {
 }
 @media print {
   .side-rail,
-  .compact-bar {
+  .compact-bar,
+  .bottom-nav {
     display: none;
   }
   .dashboard {

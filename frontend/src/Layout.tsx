@@ -267,8 +267,8 @@ export default function Layout() {
                 </div>
               </Link>
 
-              <nav>
-                <NavLink to="/">
+              <nav className="desktop-nav">
+                <NavLink to="/" end>
                   <UtensilsCrossed />
                   {t("Menu", "ምናሌ")}
                 </NavLink>
@@ -318,6 +318,20 @@ export default function Layout() {
               </button>
             </footer>
           )}
+          <nav className="bottom-nav" aria-label="Main navigation">
+            <NavLink to="/" end>
+              <UtensilsCrossed />
+              <span>{t("Menu", "ምናሌ")}</span>
+            </NavLink>
+            <NavLink to="/orders">
+              <ReceiptText />
+              <span>{t("My Orders", "ትዕዛዞቼ")}</span>
+            </NavLink>
+            <NavLink to="/favorites">
+              <Heart />
+              <span>{t("Favorites", "ተወዳጆች")}</span>
+            </NavLink>
+          </nav>
         </>
       )}
       <Options />
