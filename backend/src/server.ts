@@ -36,11 +36,23 @@ app.use(
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || FRONTEND_URLS.includes(origin)) {
+      // Allow requests with no origin (mobile apps, Postman, etc.)
+      if (!origin) {
         callback(null, true);
-      } else {
-        callback(new Error("Origin not allowed by CORS"));
+        return;
       }
+      
+      // Check if origin is in allowed list
+      if (FRONTEND_URLS.includes(origin)) {
+        callback(null, true);
+        return;
+      }
+      
+      // For debugging: log rejected origins
+      console.log(`CORS blocked origin: ${origin}`);
+      console.log(`Allowed origins: ${FRONTEND_URLS.join(", ")}`);
+      
+      callback(new Error("Origin not allowed by CORS"));
     },
     credentials: true,
   }),
