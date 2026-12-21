@@ -12,7 +12,7 @@ const router = Router();
 router.get("/session", async (req, res, next) => {
   try {
     const [rawItems, rawCategories, rawTables] = await Promise.all([
-      MenuItem.find().sort({ createdAt: -1 }).lean(),
+      MenuItem.find().sort({ category: 1, createdAt: 1 }).lean(),
       Category.find().sort({ id: 1 }).lean(),
       Table.find().lean(),
     ]);
