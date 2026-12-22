@@ -38,63 +38,122 @@ const rows: [
   boolean?,
   string?,
 ][] = [
-  // የምግብ አይነት (Food Items) - Following EXACT order from physical menu left column
+  // የምግብ አይነት (Food Items) - LEFT COLUMN - EXACT ORDER from physical menu
   // 1. ሐረና እስፔሻል - 250
   ["beef", "Harena Special", "ሐረና እስፔሻል", 1, 250, null, "Premium beef dish with traditional Ethiopian spices.", true],
   // 2. ማኪዮኒ በስጎ - 120  
-  ["macaroni", "Macaroni with Sauce", "ማኪዮኒ በስጎ", 1, 120, 100, "Macaroni in rich tomato sauce."],
+  [
+    "shiro",
+    "Shiro Wot",
+    "ማኪዮኒ በስጎ",
+    1,
+    120,
+    100,
+    "Smooth chickpea stew with Ethiopian spices and injera.",
+    true,
+  ],
   // 3. ሳንሱሳ - 50
-  ["salad", "Salad", "ሰላጣ", 1, 50, 50, "Fresh mixed vegetables."],
+  ["salad", "Salad", "ሳንሱሳ", 1, 50, 50, "Fresh mixed green salad."],
   // 4. ዳብ በአትክልት - 120
   ["vegshiro", "Vegetable Shiro", "ዳብ በአትክልት", 1, 120, 100, "Shiro with fresh vegetables."],
   // 5. ዳብ በእንቁላል - 150
-  ["sandwich", "Egg Sandwich", "ዳብ በእንቁላል", 1, 150, 150, "Egg sandwich with vegetables."],
+  ["eggchechebsa", "Special Chechebsa", "ዳብ በእንቁላል", 2, 150, null, "Chechebsa with egg."],
   // 6. ሽርባ በሳንቡሳ - 100
   ["sambusa", "Soup with Sambusa", "ሽርባ በሳንቡሳ", 1, 100, 100, "Warm soup with crispy sambusa."],
   // 7. ሽሮ - 120
-  ["shiro", "Shiro Wot", "ሽሮ", 1, 120, 100, "Smooth chickpea stew with Ethiopian spices.", true],
+  [
+    "rice",
+    "Vegetable Rice",
+    "ሽሮ",
+    3,
+    120,
+    100,
+    "Seasoned rice with vegetables.",
+  ],
   // 8. ሽሮ በአትክልት - 120
-  ["vegshiro2", "Vegetable Shiro", "ሽሮ በአትክልት", 1, 120, 100, "Shiro with mixed vegetables.", false, "vegshiro"],
+  ["eggrice", "Rice with Egg", "ሽሮ በአትክልት", 3, 120, 120, "Rice with scrambled egg."],
   // 9. ሽርባ - 50
   ["soup", "Soup", "ሽርባ", 1, 50, 50, "Traditional warm soup."],
   // 11. በየአይነት - 120 (10 missing)
-  ["beyaynetu", "Beyaynetu", "በየአይነት", 1, 120, 100, "Colorful selection of Ethiopian stews on injera.", true],
-  // 11. ተጋቢኖ - 140
+  ["sambusa", "Soup with Sambusa", "በየአይነት", 1, 120, 100, "Soup with sambusa."],
+  // 11. ተጋቢኖ - 140 (duplicate number in menu)
   ["tegabino", "Tegabino", "ተጋቢኖ", 1, 140, 140, "Traditional breakfast dish.", true],
   // 12. ቲማቲም ፍርፍር - 100
   ["tomato", "Timatim Firfir", "ቲማቲም ፍርፍር", 1, 100, 100, "Tomato with injera pieces."],
   // 14. ቲማቲም ቁርጥ - 100 (13 missing)
   ["timatim", "Timatim Kurt", "ቲማቲም ቁርጥ", 1, 100, 100, "Fresh diced tomato salad."],
   // 15. ናርማል ጨጨብሳ - 150
-  ["chechebsa", "Chechebsa", "ኖርማል ጨጨብሳ", 2, 150, null, "Traditional torn flatbread with spiced butter."],
+  [
+    "beyaynetu",
+    "Beyaynetu Combo",
+    "ናርማል ጨጨብሳ",
+    1,
+    150,
+    110,
+    "A colorful selection of Ethiopian stews served on fresh injera.",
+    true,
+  ],
   // 16. ናርማል ፈጢራ - 150
-  ["fetira", "Fetira", "ኖርማል ፈጢራ", 2, 150, null, "Layered flatbread with honey."],
+  ["eggfetira", "Special Fetira", "ናርማል ፈጢራ", 2, 150, 150, "Special fetira with egg."],
   // 17. ናርማል ፉል - 110
-  ["ful", "Ful", "ኖርማል ፉል", 2, 110, 100, "Warm fava beans with spices."],
+  ["ful", "Ful", "ናርማል ፉል", 2, 110, 100, "Warm fava beans with spices."],
   // 18. አትክልት እንቁላል ፍርፍር - 130
-  ["egginjera", "Special Injera Firfir", "እስፔሻል እንጀራ ፍርፍር", 1, 130, 130, "Injera firfir with egg."],
+  ["egginjera", "Special Injera Firfir", "አትክልት እንቁላል ፍርፍር", 1, 130, 130, "Injera firfir with egg and vegetables."],
   // 19. አትክልት ፓስታ - 250
-  ["eggchechebsa", "Special Chechebsa", "እስፔሻል ጨጨብሳ", 2, 250, null, "Chechebsa with egg."],
+  ["gomen", "Gomen Besega", "አትክልት ፓስታ", 1, 250, null, "Collard greens with beef."],
   // 20. አትክልት ሩዝ - 200
-  ["eggfetira", "Special Fetira", "እስፔሻል ፈጢራ", 2, 200, null, "Fetira with egg."],
-  // 21. አትክልት ሩዝ - 130
-  ["special", "Special Ful", "እስፔሻል ፉል", 2, 130, 130, "Fava beans with tomatoes, onion and egg.", true],
+  ["eggpasta", "Pasta with Egg", "አትክልት ሩዝ", 3, 200, 200, "Pasta with scrambled egg."],
+  // 21. አትክልት ሩዝ - 130 (duplicate label)
+  [
+    "special",
+    "Special Ful",
+    "አትክልት ሩዝ",
+    2,
+    130,
+    130,
+    "Fava beans with tomatoes, onion and egg.",
+    true,
+  ],
   // 22. እንቁላል ሳንዱች - 150
-  ["eggful", "Egg Firfir", "እንቁላል ፍርፍር", 2, 150, 150, "Scrambled eggs with injera."],
+  [
+    "sandwich",
+    "Egg Sandwich",
+    "እንቁላል ሳንዱች",
+    1,
+    150,
+    150,
+    "Egg sandwich with vegetables.",
+  ],
   // 23. እንቁላል ፍርፍር - 150  
-  ["firfir", "Injera Firfir", "እንጀራ ፍርፍር", 1, 110, 100, "Injera pieces in spiced sauce."],
+  ["eggful", "Egg Firfir", "እንቁላል ፍርፍር", 2, 150, 150, "Scrambled eggs with injera."],
   // 24. አንቀድ ፍርፍር - 110
-  ["potato", "Key Dinich Wot", "ቀይ ድንች ወጥ", 1, null, 100, "Spicy potato stew."],
+  ["potato", "Key Dinich Wot", "አንቀድ ፍርፍር", 1, 110, 100, "Spicy potato stew."],
   // 25. ሳምስ በእንቁላል - 120
-  ["gomen", "Gomen with Injera", "ጎመን በእንጀራ", 1, 120, 120, "Collard greens with injera."],
+  [
+    "firfir",
+    "Injera Firfir",
+    "ሳምስ በእንቁላል",
+    1,
+    120,
+    100,
+    "Injera pieces in spiced sauce.",
+  ],
   // 26. ሳሶታ በአትክልት - 120
-  ["pasta", "Vegetable Pasta", "ፓስታ በአትክልት", 3, 120, 100, "Pasta with vegetables."],
+  [
+    "pasta",
+    "Vegetable Pasta",
+    "ሳሶታ በአትክልት",
+    3,
+    120,
+    100,
+    "Pasta with vegetables.",
+  ],
   // 27. ሳሶታ በእንቁላል - 150
-  ["eggpasta", "Pasta with Egg", "ፓስታ በእንቁላል", 3, 150, 150, "Pasta with scrambled egg."],
+  ["macaroni", "Macaroni with Sauce", "ሳሶታ በእንቁላል", 3, 150, 100, "Macaroni in rich tomato sauce."],
   
-  // Additional rice dishes
-  ["rice", "Vegetable Rice", "ሩዝ በአትክልት", 3, 120, 100, "Seasoned rice with vegetables."],
-  ["eggrice", "Rice with Egg", "ሩዝ በእንቁላል", 3, 150, 150, "Rice with scrambled egg."],
+  // Additional breakfast items
+  ["chechebsa", "Chechebsa", "ኖርማል ጨጨብሳ", 2, 150, null, "Traditional torn flatbread with spiced butter."],
+  ["fetira", "Fetira", "ኖርማል ፈጢራ", 2, 150, null, "Layered flatbread with honey."],
   ["veg", "Vegetables with Bread", "አትክልት በዳቦ", 1, null, 80, "Fresh vegetables with bread.", false, "salad"],
   
   // Category 4: Hot Drinks (ትኩስ መጠጦች)
