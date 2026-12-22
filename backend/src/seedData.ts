@@ -150,9 +150,7 @@ const rows: [
   // 27. ሳሶታ በእንቁላል - 150
   ["macaroni", "Macaroni with Sauce", "ሳሶታ በእንቁላል", 3, 150, 100, "Macaroni in rich tomato sauce."],
   
-  // Additional breakfast items
-  ["chechebsa", "Chechebsa", "ኖርማል ጨጨብሳ", 2, 150, null, "Traditional torn flatbread with spiced butter."],
-  ["fetira", "Fetira", "ኖርማል ፈጢራ", 2, 150, null, "Layered flatbread with honey."],
+  // Additional items
   ["veg", "Vegetables with Bread", "አትክልት በዳቦ", 1, null, 80, "Fresh vegetables with bread.", false, "salad"],
   
   // Category 4: Hot Drinks (ትኩስ መጠጦች)
