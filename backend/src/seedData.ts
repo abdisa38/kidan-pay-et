@@ -75,7 +75,7 @@ const rows: [
   // 9. ሽርባ - 50
   ["soup", "Soup", "ሽርባ", 1, 50, 50, "Traditional warm soup."],
   // 11. በየአይነት - 120 (10 missing)
-  ["sambusa", "Soup with Sambusa", "በየአይነት", 1, 120, 100, "Soup with sambusa."],
+  ["beyaynetu", "Beyaynetu", "በየአይነት", 1, 120, 100, "Colorful selection of Ethiopian stews on injera.", true],
   // 11. ተጋቢኖ - 140 (duplicate number in menu)
   ["tegabino", "Tegabino", "ተጋቢኖ", 1, 140, 140, "Traditional breakfast dish.", true],
   // 12. ቲማቲም ፍርፍር - 100
