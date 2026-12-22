@@ -123,23 +123,38 @@ const rows: [
   ["rice", "Vegetable Rice", "ሩዝ በአትክልት", 3, 120, 100, "Seasoned rice with vegetables."],
   ["eggrice", "Rice with Egg", "ሩዝ በእንቁላል", 3, 150, 150, "Rice with scrambled egg."],
   
-  // Category 4: Hot Drinks (ትኩስ መጠጦች)
-  ["macchiato", "Macchiato", "ማኪያቶ", 4, 50, 50, "Espresso topped with creamy milk foam.", true],
-  ["mango", "Mango Tea", "ማንጎ ሻይ", 4, 50, 50, "Sweet mango-flavored tea."],
-  ["milk", "Hot Milk", "ኦሬ (ወተት)", 4, 50, 50, "Warm fresh milk."],
+  // ትኩስ መጠጦች (Hot Drinks) - RIGHT COLUMN
+  // 1. ለውዝ ሻይ - 50
   ["peanut", "Peanut Tea", "ለውዝ ሻይ", 4, 50, 50, "Tea with roasted peanut flavor."],
+  // 2. ማንጎ ሻይ - 50
+  ["mango", "Mango Tea", "ማንጎ ሻይ", 4, 50, 50, "Sweet mango-flavored tea."],
+  // 3. ማኪያቶ - 50
+  ["macchiato", "Macchiato", "ማኪያቶ", 4, 50, 50, "Espresso topped with creamy milk foam.", true],
+  // 4. ኦሬ (ወተት) - 50
+  ["milk", "Hot Milk", "ኦሬ (ወተት)", 4, 50, 50, "Warm fresh milk."],
+  // 5. ስፕሪስ - 30
   ["citrus", "Special Tea", "ስፕሪስ", 4, 30, 30, "Citrus-infused special tea."],
+  // 6. ሻይ - 15
   ["tea", "Tea", "ሻይ", 4, 15, 15, "Classic Ethiopian tea."],
+  // 7. ቅመም ሻይ - 30
   ["cinnamon", "Spiced Tea", "ቅመም ሻይ", 4, 30, 30, "Tea with cinnamon spice."],
+  // 8. ቡና (በወተት) - 40
   ["latte", "Coffee with Milk", "ቡና (በወተት)", 4, 40, 40, "Ethiopian coffee with milk."],
+  // 9. ቡና (ጥቁር) - 30
   ["coffee", "Black Coffee", "ቡና (ጥቁር)", 4, 30, 30, "Traditional Ethiopian black coffee."],
+  // 10. ብርቱካን ሻይ - 50
   ["orange", "Orange Tea", "ብርቱካን ሻይ", 4, 50, 50, "Orange-flavored tea."],
+  // 11. አናናስ ሻይ - 50
   ["pineapple", "Pineapple Tea", "አናናስ ሻይ", 4, 50, 50, "Pineapple-flavored tea."],
   
-  // Category 5: Cold Drinks (ቀዝቃዛ መጠጦች)
+  // ለስላሳ ወይ (Cold Drinks) - RIGHT COLUMN
+  // 1. ለስላሳ 50 - 50
   ["soft", "Soft Drink", "ለስላሳ", 5, 50, 50, "Chilled soft drink."],
+  // 2. ውሃ (0.6 ሊትር) 30 - 30
   ["water", "Water · 0.6 L", "ውሃ (0.6 ሊትር)", 5, 30, 30, "Bottled water."],
+  // 3. ውሃ (1 ሊትር) 40 - 40
   ["liter", "Water · 1 L", "ውሃ (1 ሊትር)", 5, 40, 40, "Large bottled water.", false, "water"],
+  // 4. ውሃ (2 ሊትር) 55 - 55
   ["large", "Water · 2 L", "ውሃ (2 ሊትር)", 5, 55, 55, "Extra large bottled water.", false, "water"],
 ];
 
