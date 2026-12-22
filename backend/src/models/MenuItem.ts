@@ -11,6 +11,7 @@ export interface IMenuItem extends Document {
   description: string;
   available: boolean;
   popular: boolean;
+  order: number;
 }
 
 const menuItemSchema = new Schema<IMenuItem>(
@@ -25,6 +26,7 @@ const menuItemSchema = new Schema<IMenuItem>(
     description: { type: String, default: "" },
     available: { type: Boolean, default: true },
     popular: { type: Boolean, default: false },
+    order: { type: Number, default: 0 },
   },
   { timestamps: true },
 );
