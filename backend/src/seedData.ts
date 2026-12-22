@@ -84,14 +84,13 @@ const rows: [
   ["timatim", "Timatim Kurt", "ቲማቲም ቁርጥ", 1, 100, 100, "Fresh diced tomato salad."],
   // 15. ናርማል ጨጨብሳ - 150
   [
-    "beyaynetu",
-    "Beyaynetu Combo",
+    "chechebsa",
+    "Chechebsa",
     "ናርማል ጨጨብሳ",
-    1,
+    2,
     150,
-    110,
-    "A colorful selection of Ethiopian stews served on fresh injera.",
-    true,
+    null,
+    "Traditional torn flatbread with spiced butter.",
   ],
   // 16. ናርማል ፈጢራ - 150
   ["eggfetira", "Special Fetira", "ናርማል ፈጢራ", 2, 150, 150, "Special fetira with egg."],
