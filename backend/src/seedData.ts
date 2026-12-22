@@ -16,6 +16,7 @@ export type SeedMenuItem = {
   description: string;
   available: boolean;
   popular: boolean;
+  order: number;
 };
 
 export const initialCategories: SeedCategory[] = [
@@ -117,7 +118,7 @@ const rows: [
 ];
 
 export const initialMenuItems: SeedMenuItem[] = rows.map(
-  ([id, en, am, category, staff, student, description = "", popular = false, photo = id]) => ({
+  ([id, en, am, category, staff, student, description = "", popular = false, photo = id], index) => ({
     id,
     en,
     am,
@@ -128,6 +129,7 @@ export const initialMenuItems: SeedMenuItem[] = rows.map(
     popular,
     available: true,
     photo,
+    order: index + 1,
   }),
 );
 
